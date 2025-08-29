@@ -10,10 +10,10 @@ The project showcases a landing page with cinematic animations and a dashboard w
 ## Screenshots
 
 ### Landing Page
-![Landing Page](images/hack1.png)
+![Landing Page](images/hack2.png)
 
 ### Dashboard
-![Dashboard](images/hack2.png)
+![Dashboard](images/hack1.png)
 
 ---
 
