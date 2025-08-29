@@ -7,6 +7,16 @@ The project showcases a landing page with cinematic animations and a dashboard w
 
 ---
 
+## Screenshots
+
+### Landing Page
+![Landing Page](images/hack1.png)
+
+### Dashboard
+![Dashboard](images/hack2.png)
+
+---
+
 ## Features
 
 ### Landing Page
