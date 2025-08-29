@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INIT To Win It - SYNCS Hackathon 2025</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MorphSVGPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cinzel', 'Palatino', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #2f1b2c 75%, #1e1e1e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #d4af37;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass {
+            background: rgba(15, 15, 25, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6);
+        }
+        
+        .landing-page {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .shape {
+            position: absolute;
+            filter: blur(2px);
+        }
+        
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            background: conic-gradient(from 0deg, #8b4513, #2f1b2c, #556b2f, #8b4513);
+            border-radius: 50% 30% 70% 40%;
+            top: 10%;
+            left: 10%;
+            opacity: 0.2;
+        }
+        
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #2f1b2c, #8b4513);
+            border-radius: 20% 80% 60% 40%;
+            top: 60%;
+            right: 15%;
+            opacity: 0.25;
+        }
+        
+        .shape-3 {
+            width: 300px;
+            height: 100px;
+            background: linear-gradient(90deg, #556b2f, transparent);
+            border-radius: 50px;
+            top: 30%;
+            right: 30%;
+            opacity: 0.15;
+            transform: rotate(45deg);
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+            background: linear-gradient(45deg, #d4af37, #ffd700, #b8860b, #daa520);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            font-family: 'Cinzel', serif;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.6rem);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            color: #c9b037;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+            font-style: italic;
+        }
+        
+        .cta-button {
+            padding: 1.8rem 4rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b4513, #2f1b2c, #556b2f);
+            border: 2px solid #d4af37;
+            border-radius: 50px;
+            color: #d4af37;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            font-family: 'Cinzel', serif;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+            transition: left 0.8s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .dashboard {
+            min-height: 100vh;
+            padding: 2rem;
+            display: none;
+            position: relative;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+        
+        .dashboard-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #d4af37, #ffd700, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .back-btn {
+            padding: 1rem 2rem;
+            background: rgba(15, 15, 25, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid #8b4513;
+            border-radius: 15px;
+            color: #d4af37;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .back-btn:hover {
+            background: rgba(139, 69, 19, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(100px) rotateX(45deg);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.03);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(139, 69, 19, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .stat-card > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: scale(0);
+            border: 2px solid #8b4513;
+        }
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #d4af37, #ffd700, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #c9b037;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .card {
+            padding: 2.5rem;
+            border-radius: 25px;
+            opacity: 0;
+            transform: translateX(-100px) rotateY(30deg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(139, 69, 19, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .card > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(15, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(139, 69, 19, 0.5);
+            border-radius: 15px;
+            color: #d4af37;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .input::placeholder {
+            color: rgba(201, 176, 55, 0.6);
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+            background: rgba(15, 15, 25, 0.9);
+        }
+        
+        .add-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #8b4513, #2f1b2c);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            color: #d4af37;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .add-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            transition: all 0.4s;
+            transform: translate(-50%, -50%);
+        }
+        
+        .add-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .item {
+            background: rgba(15, 15, 25, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transform: translateX(100px) rotateZ(5deg);
+            border: 1px solid rgba(139, 69, 19, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .item:hover {
+            transform: translateX(10px) scale(1.02);
+            background: rgba(139, 69, 19, 0.3);
+        }
+        
+        .item-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #d4af37;
+            font-weight: 700;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .item-meta {
+            color: #c9b037;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .delete-btn {
+            background: linear-gradient(135deg, #722f37, #8b4513);
+            border: 1px solid #d4af37;
+            border-radius: 10px;
+            color: #d4af37;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .delete-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+            transition: left 0.3s;
+        }
+        
+        .delete-btn:hover::before {
+            left: 100%;
+        }
+        
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .holographic-text {
+            background: linear-gradient(45deg, #d4af37, #ffd700, #b8860b, #daa520, #d4af37);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: holographic 5s ease infinite;
+        }
+        
+        @keyframes holographic {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg">
+        <svg width="100%" height="100%" viewBox="0 0 1000 1000">
+            <defs>
+                <radialGradient id="liquidGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#8b4513;stop-opacity:0.3" />
+                    <stop offset="50%" style="stop-color:#2f1b2c;stop-opacity:0.2" />
+                    <stop offset="100%" style="stop-color:#556b2f;stop-opacity:0.1" />
+                </radialGradient>
+            </defs>
+            <path id="liquid-path" fill="url(#liquidGrad)" d="M300,400 Q500,200 700,400 Q900,600 700,800 Q500,1000 300,800 Q100,600 300,400 Z"/>
+        </svg>
+    </div>
+
+    <div class="landing-page" id="landing">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title holographic-text" id="hero-title">INIT To Win It</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+                SYNCS Hackathon 2025<br>
+                <em>"I don't know what's going on... help help help"</em>
+            </p>
+            <button class="cta-button" id="cta-btn" onclick="goToDashboard()">
+                <span>Launch Dashboard</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <nav class="nav">
+            <h1 class="dashboard-title holographic-text">INIT Dashboard</h1>
+            <button class="back-btn" onclick="goToLanding()">← Home</button>
+        </nav>
+
+        <div class="stats-grid">
+            <div class="stat-card glass">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #8b4513, #d4af37);">📊</div>
+                <div class="stat-number" data-count="7">0</div>
+                <div class="stat-label">Total Items</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #b8860b);">⚡</div>
+                <div class="stat-number" data-count="94">0</div>
+                <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #2f1b2c, #556b2f);">📈</div>
+                <div class="stat-number" data-count="5">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="card glass">
+                <h3 class="card-title">Add New Item</h3>
+                <div class="input-group">
+                    <input type="text" class="input" id="item-name" placeholder="Item name">
+                </div>
+                <div class="input-group">
+                    <input type="number" class="input" id="item-value" placeholder="Value (0-100)" min="0" max="100">
+                </div>
+                <button class="add-btn" onclick="addItem()">Add Item</button>
+            </div>
+
+            <div class="card glass">
+                <h3 class="card-title">All Items</h3>
+                <div id="items-container">
+                    <div class="item">
+                        <div class="item-info">
+                            <h4>Innovation Projects</h4>
+                            <div class="item-meta">Tech • Score: 97</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+                    </div>
+                    <div class="item">
+                        <div class="item-info">
+                            <h4>Team Collaboration</h4>
+                            <div class="item-meta">Social • Score: 89</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteItem(this)">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // Liquid morphing background with darker colors
+        function initLiquidBackground() {
+            const path = document.getElementById('liquid-path');
+            const morphs = [
+                "M300,400 Q500,200 700,400 Q900,600 700,800 Q500,1000 300,800 Q100,600 300,400 Z",
+                "M250,350 Q600,150 750,450 Q950,650 650,850 Q400,1050 250,750 Q50,550 250,350 Z",
+                "M350,300 Q450,250 650,350 Q850,550 750,750 Q550,950 350,850 Q150,650 350,300 Z",
+                "M300,400 Q500,200 700,400 Q900,600 700,800 Q500,1000 300,800 Q100,600 300,400 Z"
+            ];
+
+            gsap.timeline({ repeat: -1 })
+                .to(path, { attr: { d: morphs[1] }, duration: 6, ease: "power2.inOut" })
+                .to(path, { attr: { d: morphs[2] }, duration: 6, ease: "power2.inOut" })
+                .to(path, { attr: { d: morphs[3] }, duration: 6, ease: "power2.inOut" })
+                .to(path, { attr: { d: morphs[0] }, duration: 6, ease: "power2.inOut" });
+        }
+
+        // Floating shapes animation with dark colors
+        function initFloatingShapes() {
+            gsap.to(".shape-1", {
+                x: "random(-300, 300)",
+                y: "random(-200, 200)",
+                rotation: 360,
+                duration: 25,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            gsap.to(".shape-2", {
+                x: "random(-400, 400)",
+                y: "random(-300, 300)",
+                rotation: -360,
+                duration: 30,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            gsap.to(".shape-3", {
+                x: "random(-200, 200)",
+                y: "random(-400, 400)",
+                rotation: 180,
+                duration: 20,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        }
+
+        // Advanced landing page animations
+        function initLandingAnimations() {
+            const tl = gsap.timeline();
+
+            tl.to("#hero-title", {
+                opacity: 1,
+                y: 0,
+                duration: 1.8,
+                ease: "power3.out",
+                delay: 0.8
+            })
+            .to("#hero-subtitle", {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power2.out"
+            }, "-=1")
+            .to("#cta-btn", {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "elastic.out(1, 0.5)"
+            }, "-=0.6");
+
+            // Continuous floating animation for hero content
+            gsap.to(".hero-content", {
+                y: -15,
+                duration: 4,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        }
+
+        // Dashboard animations with 3D effects
+        function initDashboardAnimations() {
+            const tl = gsap.timeline();
+
+            tl.to(".nav", {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power3.out"
+            })
+            .to(".stat-card", {
+                opacity: 1,
+                y: 0,
+                rotationX: 0,
+                duration: 1.4,
+                stagger: {
+                    amount: 1,
+                    from: "start"
+                },
+                ease: "back.out(1.7)"
+            }, "-=0.5")
+            .to(".stat-icon", {
+                opacity: 1,
+                scale: 1,
+                rotation: 360,
+                duration: 1.2,
+                stagger: 0.3,
+                ease: "elastic.out(1, 0.3)"
+            }, "-=1");
+
+            // Animate numbers
+            document.querySelectorAll('.stat-number').forEach((counter, index) => {
+                const target = parseInt(counter.dataset.count);
+                gsap.to(counter, {
+                    innerHTML: target,
+                    duration: 2.5,
+                    ease: "power2.out",
+                    snap: { innerHTML: 1 },
+                    delay: 1.2 + index * 0.3
+                });
+            });
+
+            tl.to(".card", {
+                opacity: 1,
+                x: 0,
+                rotationY: 0,
+                duration: 1.8,
+                stagger: 0.4,
+                ease: "power3.out"
+            }, "-=1.5")
+            .to(".item", {
+                opacity: 1,
+                x: 0,
+                rotation: 0,
+                duration: 1.2,
+                stagger: 0.15,
+                ease: "back.out(1.7)"
+            }, "-=1");
+        }
+
+        // Page transitions
+        function goToDashboard() {
+            const tl = gsap.timeline();
+            
+            // Exit landing with dramatic effect
+            tl.to("#landing .hero-content", {
+                scale: 0,
+                rotation: 180,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power2.inOut"
+            })
+            .to("#landing", {
+                opacity: 0,
+                scale: 0.8,
+                duration: 1,
+                ease: "power2.inOut"
+            }, "-=0.6")
+            .set("#landing", { display: "none" })
+            .set("#dashboard", { display: "block", opacity: 0, scale: 1.2 })
+            .to("#dashboard", {
+                opacity: 1,
+                scale: 1,
+                duration: 1.4,
+                ease: "power2.out"
+            });
+
+            setTimeout(initDashboardAnimations, 400);
+        }
+
+        function goToLanding() {
+            const tl = gsap.timeline();
+            
+            tl.to("#dashboard", {
+                opacity: 0,
+                scale: 1.2,
+                duration: 1,
+                ease: "power2.inOut"
+            })
+            .set("#dashboard", { display: "none" })
+            .set("#landing", { 
+                display: "flex",
+                opacity: 0,
+                scale: 0.8
+            })
+            .call(() => {
+                // Reset all landing page elements to their initial state
+                gsap.set("#landing .hero-content", { scale: 1, rotation: 0, opacity: 1 });
+                gsap.set("#hero-title", { opacity: 0, y: 50 });
+                gsap.set("#hero-subtitle", { opacity: 0, y: 30 });
+                gsap.set("#cta-btn", { opacity: 0, scale: 0.8, y: 20 });
+            })
+            .to("#landing", {
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                ease: "power2.out"
+            })
+            .call(() => {
+                // Re-run the landing animations
+                initLandingAnimations();
+            });
+        }
+
+        // Enhanced add item with particle explosion
+        function addItem() {
+            const name = document.getElementById('item-name').value;
+            const value = document.getElementById('item-value').value;
+            
+            if (!name || !value) return;
+
+            const container = document.getElementById('items-container');
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(100px) rotateZ(5deg) scale(0.8)';
+            
+            item.innerHTML = `
+                <div class="item-info">
+                    <h4>${name}</h4>
+                    <div class="item-meta">Custom • Power: ${value}</div>
+                </div>
+                <button class="delete-btn" onclick="deleteItem(this)">Forget</button>
+            `;
+
+            container.appendChild(item);
+
+            // Dramatic entrance animation
+            gsap.fromTo(item, {
+                opacity: 0,
+                x: 200,
+                rotation: 45,
+                scale: 0.5
+            }, {
+                opacity: 1,
+                x: 0,
+                rotation: 0,
+                scale: 1,
+                duration: 1.4,
+                ease: "elastic.out(1, 0.3)"
+            });
+
+            // Particle burst effect with golden colors
+            createParticleBurst(item);
+
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-value').value = '';
+
+            updateStatCounter();
+        }
+
+        function createParticleBurst(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.width = '6px';
+                particle.style.height = '6px';
+                particle.style.background = '#d4af37';
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                particle.style.boxShadow = '0 0 10px #d4af37';
+                document.body.appendChild(particle);
+
+                gsap.to(particle, {
+                    x: 'random(-200, 200)',
+                    y: 'random(-200, 200)',
+                    opacity: 0,
+                    scale: 0,
+                    duration: 'random(0.8, 2)',
+                    ease: "power2.out",
+                    onComplete: () => particle.remove()
+                });
+            }
+        }
+
+        function deleteItem(btn) {
+            const item = btn.parentElement;
+            
+            // Dramatic exit animation
+            gsap.to(item, {
+                x: -400,
+                rotation: -45,
+                opacity: 0,
+                scale: 0.3,
+                duration: 1,
+                ease: "back.in(1.7)",
+                onComplete: () => {
+                    item.remove();
+                    updateStatCounter();
+                }
+            });
+
+            // Screen shake effect
+            gsap.to("body", {
+                x: 8,
+                duration: 0.1,
+                repeat: 6,
+                yoyo: true,
+                ease: "power2.inOut",
+                onComplete: () => gsap.set("body", { x: 0 })
+            });
+        }
+
+        function updateStatCounter() {
+            const counter = document.querySelector('.stat-number');
+            const newCount = document.getElementById('items-container').children.length;
+            
+            gsap.to(counter, {
+                innerHTML: newCount,
+                duration: 0.6,
+                snap: { innerHTML: 1 },
+                ease: "bounce.out"
+            });
+
+            // Pulse effect on stat card with golden glow
+            gsap.to(counter.closest('.stat-card'), {
+                scale: 1.15,
+                duration: 0.3,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.inOut"
+            });
+        }
+
+        // Advanced input interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.input').forEach(input => {
+                input.addEventListener('focus', () => {
+                    gsap.to(input, {
+                        scale: 1.05,
+                        duration: 0.4,
+                        ease: "back.out(1.7)"
+                    });
+
+                    // Golden ripple effect
+                    const ripple = document.createElement('div');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(212, 175, 55, 0.4)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.8s linear';
+                    ripple.style.pointerEvents = 'none';
+                    input.parentElement.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 800);
+                });
+
+                input.addEventListener('blur', () => {
+                    gsap.to(input, {
+                        scale: 1,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                });
+
+                input.addEventListener('input', () => {
+                    gsap.to(input, {
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        duration: 0.3,
+                        yoyo: true,
+                        repeat: 1
+                    });
+                });
+            });
+
+            // Button hover effects
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    gsap.to(btn, {
+                        scale: 1.08,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, {
+                        scale: 1,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+
+                btn.addEventListener('mousedown', () => {
+                    gsap.to(btn, {
+                        scale: 0.92,
+                        duration: 0.1
+                    });
+                });
+
+                btn.addEventListener('mouseup', () => {
+                    gsap.to(btn, {
+                        scale: 1.08,
+                        duration: 0.1
+                    });
+                });
+            });
+
+            // Stat card hover effects with magical feel
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, {
+                        y: -20,
+                        rotationX: -8,
+                        rotationY: 8,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                    
+                    gsap.to(card.querySelector('.stat-icon'), {
+                        rotation: 360,
+                        scale: 1.3,
+                        duration: 0.8,
+                        ease: "back.out(1.7)"
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        y: 0,
+                        rotationX: 0,
+                        rotationY: 0,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                    
+                    gsap.to(card.querySelector('.stat-icon'), {
+                        rotation: 0,
+                        scale: 1,
+                        duration: 0.8,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Initialize all animations
+            initLiquidBackground();
+            initFloatingShapes();
+            initLandingAnimations();
+        });
+
+        // Golden cursor trail effect
+        let mouseX = 0, mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            const dot = document.createElement('div');
+            dot.style.position = 'fixed';
+            dot.style.left = mouseX + 'px';
+            dot.style.top = mouseY + 'px';
+            dot.style.width = '5px';
+            dot.style.height = '5px';
+            dot.style.background = 'rgba(212, 175, 55, 0.7)';
+            dot.style.borderRadius = '50%';
+            dot.style.pointerEvents = 'none';
+            dot.style.zIndex = '9999';
+            dot.style.boxShadow = '0 0 10px rgba(212, 175, 55, 0.5)';
+            document.body.appendChild(dot);
+
+            gsap.to(dot, {
+                opacity: 0,
+                scale: 0,
+                duration: 1.2,
+                ease: "power2.out",
+                onComplete: () => dot.remove()
+            });
+        });
+
+        // Parallax effect for dashboard with magical feel
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            const mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+
+            gsap.to('.stat-card', {
+                rotationY: mouseX * 8,
+                rotationX: -mouseY * 8,
+                duration: 0.6,
+                ease: "power2.out"
+            });
+
+            gsap.to('.card', {
+                x: mouseX * 15,
+                y: mouseY * 15,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(5);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
